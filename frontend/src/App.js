@@ -189,7 +189,7 @@ const HeroSection = () => {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1724500940173-a202eb3dc135?w=1920&q=85')`
+          backgroundImage: `url('https://customer-assets.emergentagent.com/job_saveurs-tarn-1/artifacts/uo3kob0k_Capture%20d%E2%80%99e%CC%81cran%202026-03-18%20a%CC%80%2002.39.03.png')`
         }}
       />
       {/* Overlay */}
