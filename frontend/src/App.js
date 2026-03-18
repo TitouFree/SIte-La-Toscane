@@ -20,7 +20,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "./components/ui/carousel";
-import { Sheet, SheetContent, SheetTrigger } from "./components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from "./components/ui/sheet";
 
 import { 
   menuCategories, 
@@ -124,11 +124,14 @@ const Navigation = () => {
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="mobile-menu w-[300px]">
-              <div className="flex flex-col gap-6 mt-8">
-                <span className="font-heading text-2xl font-bold text-terracotta">
-                  La Toscane
-                </span>
+            <SheetContent side="right" className="mobile-menu w-[300px]" aria-describedby="mobile-menu-description">
+              <SheetTitle className="font-heading text-2xl font-bold text-terracotta">
+                La Toscane
+              </SheetTitle>
+              <SheetDescription id="mobile-menu-description" className="sr-only">
+                Menu de navigation du site
+              </SheetDescription>
+              <div className="flex flex-col gap-6 mt-4">
                 <Separator />
                 {navLinks.map((link) => (
                   <a
