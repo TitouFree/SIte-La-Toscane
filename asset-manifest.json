@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/SIte-La-Toscane/static/css/main.e7f7caff.css",
-    "main.js": "/SIte-La-Toscane/static/js/main.3e70acea.js",
+    "main.js": "/SIte-La-Toscane/static/js/main.ee516b5b.js",
     "index.html": "/SIte-La-Toscane/index.html",
     "main.e7f7caff.css.map": "/SIte-La-Toscane/static/css/main.e7f7caff.css.map",
-    "main.3e70acea.js.map": "/SIte-La-Toscane/static/js/main.3e70acea.js.map"
+    "main.ee516b5b.js.map": "/SIte-La-Toscane/static/js/main.ee516b5b.js.map"
   },
   "entrypoints": [
     "static/css/main.e7f7caff.css",
-    "static/js/main.3e70acea.js"
+    "static/js/main.ee516b5b.js"
   ]
 }

@@ -1340,24 +1340,25 @@ const HomePage = () => {
 function App() {
   return (
     <div className="App">
-      <Toaster 
-        position="top-center" 
+      <Toaster
+        position="top-center"
         toastOptions={{
           style: {
-            background: '#FFFBEB',
-            color: '#44403C',
-            border: '1px solid #C2410C'
-          }
+            background: "#FFFBEB",
+            color: "#44403C",
+            border: "1px solid #C2410C",
+          },
         }}
       />
-      <BrowserRouter>
+      <BrowserRouter basename="/SIte-La-Toscane">
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/admin" element={<AdminPage />} />
+          <Route path="admin" element={<AdminPage />} />
         </Routes>
       </BrowserRouter>
     </div>
   );
 }
+
 
 export default App;
