@@ -507,7 +507,7 @@ export const restaurantInfo = {
     tripadvisor: "https://www.tripadvisor.fr/Restaurant_Review-g1945738-d7972134-Reviews-La_Toscane-Villemur_sur_Tarn_Haute_Garonne_Occitanie.html"
   },
   
-  mapUrl: "https://google.com/maps/search/La+Toscane+Villemur-sur-Tarn",
+  mapUrl: "https://www.google.com/maps/place/La+Toscane/@43.8452491,1.4947633,17z/data=!4m8!3m7!1s0x12ac1f3a2eea193b:0xd1fd134382c284d!8m2!3d43.8452491!4d1.4973382!9m1!1b1!16s%2Fg%2F1hbpwnrpj",
   mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.4680611844074!2d1.4947633!3d43.8452491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12ac1f3a2eea193b%3A0xd1fd134382c284d!2sLa%20Toscane!5e0!3m2!1sfr!2sfr!4v1710729600000!5m2!1sfr!2sfr"
 };
 
