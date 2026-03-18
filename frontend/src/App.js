@@ -780,7 +780,7 @@ const ContactSection = () => {
               data-testid="open-maps-btn"
             >
               <a href={restaurantInfo.mapUrl} target="_blank" rel="noopener noreferrer">
-                Ouvrir dans Google Maps
+                Obtenir l'itinéraire
                 <ExternalLink className="ml-2 h-4 w-4" />
               </a>
             </Button>
