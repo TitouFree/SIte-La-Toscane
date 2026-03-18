@@ -1,0 +1,179 @@
+{
+  "design_vision": {
+    "identity": "Rustic Chic - La Toscane",
+    "vibe": "Warm, Authentic, Gastronomic, Family-Friendly, South-West France",
+    "core_philosophy": "Fusion of traditional French countryside charm with modern elegance. Avoid generic 'rustic' clichés; aim for 'high-end bistro'.",
+    "emotion": "Comfort (Chaleur), Taste (Goût), Togetherness (Convivialité)"
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Playfair Display, serif",
+      "body": "Lato, sans-serif",
+      "accent": "Caveat, cursive"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-7xl font-bold tracking-tight",
+      "h2": "text-3xl md:text-5xl font-semibold mb-6",
+      "h3": "text-2xl md:text-3xl font-medium",
+      "body": "text-base md:text-lg leading-relaxed",
+      "caption": "text-sm uppercase tracking-widest text-muted-foreground"
+    },
+    "installation_guide": "Add these imports to index.css: @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');"
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#C2410C",
+        "foreground": "#FFFBEB",
+        "description": "Terracotta / Burnt Orange - representing the clay of the region"
+      },
+      "secondary": {
+        "DEFAULT": "#D97706",
+        "foreground": "#FFFBEB",
+        "description": "Golden Yellow / Ochre - representing the sun and wheat"
+      },
+      "background": {
+        "DEFAULT": "#FFFBEB",
+        "alt": "#F5F5F4",
+        "description": "Warm White / Amber-50 - never pure white"
+      },
+      "foreground": {
+        "DEFAULT": "#44403C",
+        "muted": "#78716C",
+        "description": "Warm Dark Grey / Stone-700 - softer than black"
+      },
+      "accent": {
+        "DEFAULT": "#A8A29E",
+        "description": "Stone Grey for borders and dividers"
+      }
+    },
+    "usage_rules": {
+      "backgrounds": "Use 'bg-[#FFFBEB]' as the main canvas. Use 'bg-[#F5F5F4]' (Stone-100) for alternating sections.",
+      "text": "Never use pure black. Use 'text-[#44403C]'.",
+      "buttons": "Primary buttons: 'bg-[#C2410C] hover:bg-[#9A3412] text-white'. Secondary: 'border border-[#C2410C] text-[#C2410C] hover:bg-[#FFF7ED]'."
+    }
+  },
+  "visual_enhancers": {
+    "textures": {
+      "noise": "Add a subtle noise overlay to the body background to create a paper/stone texture effect.",
+      "shadows": "Use soft, warm shadows: 'shadow-[0_4px_20px_-2px_rgba(194,65,12,0.1)]'."
+    },
+    "border_radius": {
+      "default": "rounded-xl",
+      "buttons": "rounded-full (Pill shape)",
+      "cards": "rounded-2xl"
+    }
+  },
+  "layout_strategies": {
+    "hero": {
+      "type": "Immersive Full Screen",
+      "structure": "Full viewport height (min-h-screen). Background image with overlay gradient (black/30 to transparent) to ensure text readability.",
+      "alignment": "Center aligned content. Big serif headline."
+    },
+    "menu_section": {
+      "type": "Paper Card Grid",
+      "structure": "Grid of cards that look like high-quality menu paper. Subtle shadow, off-white background.",
+      "grid": "grid-cols-1 md:grid-cols-2 gap-8"
+    },
+    "gallery": {
+      "type": "Masonry Grid",
+      "structure": "Use columns-1 md:columns-3 gap-4 space-y-4 for a natural, collage-like feel."
+    },
+    "reviews": {
+      "type": "Carousel",
+      "structure": "Shadcn Carousel component. Simple, clean cards with star ratings."
+    }
+  },
+  "components": {
+    "shadcn_to_use": [
+      "button",
+      "card",
+      "carousel",
+      "input",
+      "textarea",
+      "form",
+      "label",
+      "separator",
+      "sheet"
+    ],
+    "custom_components": [
+      "SectionWrapper (for consistent padding)",
+      "SectionHeading (centered, decorative)",
+      "MenuCategory (styled list)",
+      "ReviewCard"
+    ]
+  },
+  "images": {
+    "hero_bg": {
+      "url": "https://images.unsplash.com/photo-1724500940173-a202eb3dc135?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Terrace with view of French countryside",
+      "description": "Main hero background showing the outdoor dining atmosphere"
+    },
+    "atmosphere": {
+      "url": "https://images.unsplash.com/photo-1770993189385-e3faaddeae2b?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Rustic stone interior details",
+      "description": "For About section or background texture"
+    },
+    "food_pizza": {
+      "url": "https://images.unsplash.com/photo-1717883235373-ef10b2a745a3?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Artisanal pizza on wooden board",
+      "description": "Menu section highlight"
+    },
+    "food_veg": {
+      "url": "https://images.unsplash.com/photo-1755572244975-185f5eab8542?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Basket of fresh seasonal vegetables",
+      "description": "Emphasizing local products"
+    },
+    "family": {
+      "url": "https://images.unsplash.com/photo-1671053803599-68155dd2c7b6?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Happy family dining together",
+      "description": "Social proof / Vibe section"
+    },
+     "wine": {
+      "url": "https://images.unsplash.com/photo-1653172162821-5862efb84d17?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Wine glass on table",
+      "description": "Decoration"
+    }
+  },
+  "content_guidelines": {
+    "language": "French",
+    "tone": "Warm, welcoming, slightly poetic but clear.",
+    "key_phrases": [
+      "Authenticité & Terroir",
+      "Cuisine de Cœur",
+      "Bienvenue à La Toscane"
+    ],
+    "data": {
+        "address": "ZA de Pechnauquie Nord, 31340 Villemur-sur-Tarn",
+        "phone": "05 61 09 59 24",
+        "map_embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2879.999999999999!2d1.5!3d43.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDPCsDQ4JzAwLjAiTiAxwrAzMCcwMC4wIkU!5e0!3m2!1sen!2sfr!4v1600000000000!5m2!1sen!2sfr",
+        "socials": {
+            "facebook": "#"
+        }
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. Setup Fonts: Add the Google Fonts import to index.css immediately.",
+    "2. Configure Tailwind: Update tailwind.config.js with the custom colors (terracotta, ochre, etc.) and fonts.",
+    "3. Build Layout: Create a single-page scrolling layout with a sticky transparent-to-solid header.",
+    "4. Hero Section: Make it full height. Use the 'hero_bg' image with a dark overlay so white text pops. Center the title 'La Toscane' in Playfair Display.",
+    "5. About Section: Use a 2-column layout (Text + Image). Use 'atmosphere' image here.",
+    "6. Menu Section: Do NOT list every item. Create beautiful cards for categories: 'Pizzas', 'Plats du Terroir', 'Desserts'. Use 'food_pizza' image here.",
+    "7. Reviews: Use the shadcn Carousel to show 3-4 fake reviews in French praising the 'rustic charm' and 'warm welcome'.",
+    "8. Contact: Use a grid layout. Left: Info + Map. Right: Contact Form (styled with terracotta borders).",
+    "9. Animations: Add 'fade-in-up' animations on scroll using framer-motion or simple CSS classes.",
+    "10. Mobile: Ensure padding is sufficient (p-6 minimum) and font sizes scale down slightly but remain readable."
+  ],
+  "UNIVERSAL_GUIDELINES": {
+    "do_not": [
+      "Do NOT use gradients for the main background. Use solid warm white.",
+      "Do NOT use pure black text.",
+      "Do NOT use default shadcn rounded-md for everything. Customize to rounded-xl."
+    ],
+    "must_do": [
+      "Use 'data-testid' on all buttons and inputs.",
+      "Ensure contrast ratios are met (Ochre text on white might be low contrast, use darker shade for text).",
+      "Use ample whitespace (padding-y-20 for sections)."
+    ]
+  }
+}
