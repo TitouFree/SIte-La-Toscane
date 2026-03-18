@@ -170,6 +170,150 @@ class LaToscaneAPITester:
         }
         self.run_test("Invalid Contact (Empty Message)", "POST", "contact", 422, invalid_contact3)
 
+    def test_reservation_endpoints(self):
+        """Test reservation endpoints"""
+        print("\n" + "="*50)
+        print("TESTING RESERVATION ENDPOINTS")
+        print("="*50)
+        
+        # Test reservation submission
+        test_reservation = {
+            "name": "Marie Dupont",
+            "email": "marie.dupont@example.com",
+            "phone": "06 12 34 56 78",
+            "guests": 4,
+            "date": "2025-01-15",
+            "time": "19:30",
+            "message": "Réservation pour un anniversaire. Merci !"
+        }
+        
+        success, response = self.run_test("Submit Reservation", "POST", "reservations", 200, test_reservation)
+        
+        reservation_id = None
+        if success and response:
+            reservation_id = response.get('id')
+            print(f"   Created reservation with ID: {reservation_id}")
+            
+            # Verify reservation fields
+            if response.get('name') == test_reservation['name'] and response.get('guests') == test_reservation['guests']:
+                self.log_result("Verify Reservation Data", True, "Reservation data matches input")
+            else:
+                self.log_result("Verify Reservation Data", False, "Reservation data mismatch")
+        
+        # Get all reservations
+        success_get, reservations = self.run_test("Get Reservations", "GET", "reservations", 200)
+        
+        if success_get and reservations:
+            print(f"   Retrieved {len(reservations)} reservations")
+            if reservations and reservation_id:
+                found_reservation = next((r for r in reservations if r['id'] == reservation_id), None)
+                if found_reservation:
+                    self.log_result("Find Created Reservation", True, "Reservation found in list")
+                else:
+                    self.log_result("Find Created Reservation", False, "Reservation not found in list")
+        
+        # Test updating reservation status
+        if reservation_id:
+            success_update = self.run_test("Update Reservation Status", "PATCH", f"reservations/{reservation_id}/status?status=confirmed", 200)
+            if success_update:
+                # Verify status was updated
+                success_verify, updated_reservations = self.run_test("Get Updated Reservations", "GET", "reservations", 200)
+                if success_verify and updated_reservations:
+                    updated_reservation = next((r for r in updated_reservations if r['id'] == reservation_id), None)
+                    if updated_reservation and updated_reservation.get('status') == 'confirmed':
+                        self.log_result("Verify Status Update", True, "Reservation status updated to confirmed")
+                    else:
+                        self.log_result("Verify Status Update", False, "Reservation status not updated")
+            
+            # Test cancelling reservation
+            self.run_test("Cancel Reservation", "PATCH", f"reservations/{reservation_id}/status?status=cancelled", 200)
+        
+        return success
+
+    def test_reservation_validation(self):
+        """Test reservation form validation"""
+        print("\n" + "="*50)
+        print("TESTING RESERVATION VALIDATION")
+        print("="*50)
+        
+        # Test empty name
+        invalid_reservation1 = {
+            "name": "",
+            "email": "test@example.com",
+            "phone": "06 12 34 56 78",
+            "guests": 2,
+            "date": "2025-01-15",
+            "time": "19:30"
+        }
+        self.run_test("Invalid Reservation (Empty Name)", "POST", "reservations", 422, invalid_reservation1)
+        
+        # Test invalid email
+        invalid_reservation2 = {
+            "name": "Test User",
+            "email": "invalid-email",
+            "phone": "06 12 34 56 78",
+            "guests": 2,
+            "date": "2025-01-15",
+            "time": "19:30"
+        }
+        self.run_test("Invalid Reservation (Bad Email)", "POST", "reservations", 422, invalid_reservation2)
+        
+        # Test invalid guests count
+        invalid_reservation3 = {
+            "name": "Test User",
+            "email": "test@example.com",
+            "phone": "06 12 34 56 78",
+            "guests": 0,
+            "date": "2025-01-15",
+            "time": "19:30"
+        }
+        self.run_test("Invalid Reservation (0 Guests)", "POST", "reservations", 422, invalid_reservation3)
+        
+        # Test missing required fields
+        invalid_reservation4 = {
+            "name": "Test User",
+            "email": "test@example.com"
+            # Missing phone, guests, date, time
+        }
+        self.run_test("Invalid Reservation (Missing Fields)", "POST", "reservations", 422, invalid_reservation4)
+
+    def test_admin_endpoints(self):
+        """Test admin authentication endpoints"""
+        print("\n" + "="*50)
+        print("TESTING ADMIN ENDPOINTS")
+        print("="*50)
+        
+        # Test correct admin login
+        correct_login = {
+            "password": "LaToscaneAdmin2024"
+        }
+        success, response = self.run_test("Admin Login (Correct Password)", "POST", "admin/login", 200, correct_login)
+        
+        if success and response:
+            if response.get('success') is True and response.get('token'):
+                self.log_result("Verify Admin Login Success", True, "Login returned success=true with token")
+            else:
+                self.log_result("Verify Admin Login Success", False, "Login response missing success or token")
+        
+        # Test incorrect admin login
+        incorrect_login = {
+            "password": "WrongPassword123"
+        }
+        success, response = self.run_test("Admin Login (Wrong Password)", "POST", "admin/login", 200, incorrect_login)
+        
+        if success and response:
+            if response.get('success') is False and not response.get('token'):
+                self.log_result("Verify Admin Login Failure", True, "Login correctly rejected wrong password")
+            else:
+                self.log_result("Verify Admin Login Failure", False, "Login should have rejected wrong password")
+        
+        # Test admin verify endpoint
+        success_verify = self.run_test("Admin Verify (Correct Password)", "POST", "admin/verify", 200, correct_login)
+        if success_verify:
+            success_verify_wrong = self.run_test("Admin Verify (Wrong Password)", "POST", "admin/verify", 200, incorrect_login)
+        
+        return success
+
     def run_all_tests(self):
         """Run all backend tests"""
         print("🚀 Starting La Toscane Backend API Tests")
@@ -181,6 +325,11 @@ class LaToscaneAPITester:
         self.test_status_endpoints() 
         self.test_contact_endpoints()
         self.test_contact_form_validation()
+        
+        # Test new reservation and admin functionality
+        self.test_reservation_endpoints()
+        self.test_reservation_validation()
+        self.test_admin_endpoints()
         
         # Print summary
         print("\n" + "="*50)
@@ -197,6 +346,8 @@ class LaToscaneAPITester:
             print("\n❌ FAILED TESTS:")
             for test in failed_tests:
                 print(f"   - {test['test']}: {test['message']}")
+        else:
+            print("\n✅ ALL TESTS PASSED!")
         
         return self.tests_passed == self.tests_run
 

@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-03-18T01:09:59.864917",
-  "total_tests": 11,
-  "passed_tests": 11,
-  "failed_tests": 0,
-  "success_rate": 100.0,
+  "timestamp": "2026-03-18T01:43:27.266001",
+  "total_tests": 29,
+  "passed_tests": 27,
+  "failed_tests": 2,
+  "success_rate": 93.10344827586206,
   "results": [
     {
       "test": "API Root",
       "success": true,
       "message": "Status: 200",
-      "timestamp": "2026-03-18T01:09:58.305380",
+      "timestamp": "2026-03-18T01:43:23.844107",
       "response_data": {
         "message": "Bienvenue sur l'API La Toscane"
       }
@@ -18,7 +18,7 @@
       "test": "Health Check",
       "success": true,
       "message": "Status: 200",
-      "timestamp": "2026-03-18T01:09:58.482054",
+      "timestamp": "2026-03-18T01:43:24.006707",
       "response_data": {
         "status": "healthy",
         "service": "La Toscane API"
@@ -28,23 +28,28 @@
       "test": "Create Status Check",
       "success": true,
       "message": "Status: 200",
-      "timestamp": "2026-03-18T01:09:58.646851",
+      "timestamp": "2026-03-18T01:43:24.135868",
       "response_data": {
-        "id": "56a42b13-f0bb-4859-a7aa-faa69c5db46a",
-        "client_name": "test_client_010958",
-        "timestamp": "2026-03-18T01:09:58.607509Z"
+        "id": "6e8b18b5-9b1a-4b3f-920b-5a963f7ea4be",
+        "client_name": "test_client_014324",
+        "timestamp": "2026-03-18T01:43:24.111874Z"
       }
     },
     {
       "test": "Get Status Checks",
       "success": true,
       "message": "Status: 200",
-      "timestamp": "2026-03-18T01:09:58.801794",
+      "timestamp": "2026-03-18T01:43:24.302935",
       "response_data": [
         {
           "id": "56a42b13-f0bb-4859-a7aa-faa69c5db46a",
           "client_name": "test_client_010958",
           "timestamp": "2026-03-18T01:09:58.607509Z"
+        },
+        {
+          "id": "6e8b18b5-9b1a-4b3f-920b-5a963f7ea4be",
+          "client_name": "test_client_014324",
+          "timestamp": "2026-03-18T01:43:24.111874Z"
         }
       ]
     },
@@ -52,14 +57,14 @@
       "test": "Submit Contact Form",
       "success": true,
       "message": "Status: 200",
-      "timestamp": "2026-03-18T01:09:58.951636",
+      "timestamp": "2026-03-18T01:43:24.466915",
       "response_data": {
-        "id": "47c70e8d-29eb-46be-b299-461f621e00b0",
+        "id": "0a3a86cd-91b9-49aa-8515-195c2f9be0ac",
         "name": "Jean Testeur",
         "email": "jean.testeur@example.com",
         "phone": "06 12 34 56 78",
         "message": "Test de r\u00e9servation pour 4 personnes vendredi soir. Merci !",
-        "created_at": "2026-03-18T01:09:58.917541+00:00",
+        "created_at": "2026-03-18T01:43:24.441664+00:00",
         "read": false
       }
     },
@@ -67,44 +72,54 @@
       "test": "Get Contact Messages",
       "success": true,
       "message": "Status: 200",
-      "timestamp": "2026-03-18T01:09:59.090229",
+      "timestamp": "2026-03-18T01:43:24.610035",
       "response_data": [
         {
-          "id": "47c70e8d-29eb-46be-b299-461f621e00b0",
+          "id": "24066717-9aaa-43b0-adf6-07e19852c0a0",
+          "name": "Jean Testeur",
+          "email": "jean.testeur@example.com",
+          "phone": "06 12 34 56 78",
+          "message": "Test de r\u00e9servation pour ce soir",
+          "created_at": "2026-03-18T01:10:54.745021+00:00",
+          "read": false
+        },
+        {
+          "id": "a5b44bec-177d-45a5-82e2-622eb6d716b5",
+          "name": "Mobile Testeur",
+          "email": "mobile@example.com",
+          "phone": "06 99 88 77 66",
+          "message": "Test mobile reservation",
+          "created_at": "2026-03-18T01:11:45.441007+00:00",
+          "read": false
+        },
+        {
+          "id": "0a3a86cd-91b9-49aa-8515-195c2f9be0ac",
           "name": "Jean Testeur",
           "email": "jean.testeur@example.com",
           "phone": "06 12 34 56 78",
           "message": "Test de r\u00e9servation pour 4 personnes vendredi soir. Merci !",
-          "created_at": "2026-03-18T01:09:58.917541+00:00",
+          "created_at": "2026-03-18T01:43:24.441664+00:00",
           "read": false
         }
       ]
     },
     {
       "test": "Mark Message as Read",
-      "success": true,
-      "message": "Status: 200",
-      "timestamp": "2026-03-18T01:09:59.277515",
-      "response_data": {
-        "status": "success",
-        "message": "Message marqu\u00e9 comme lu"
-      }
+      "success": false,
+      "message": "Expected 200, got 404. Response: {\"detail\":\"Not Found\"}",
+      "timestamp": "2026-03-18T01:43:24.738269"
     },
     {
       "test": "Delete Contact Message",
-      "success": true,
-      "message": "Status: 200",
-      "timestamp": "2026-03-18T01:09:59.440312",
-      "response_data": {
-        "status": "success",
-        "message": "Message supprim\u00e9"
-      }
+      "success": false,
+      "message": "Expected 200, got 404. Response: {\"detail\":\"Not Found\"}",
+      "timestamp": "2026-03-18T01:43:24.883358"
     },
     {
       "test": "Invalid Contact (Empty Name)",
       "success": true,
       "message": "Status: 422",
-      "timestamp": "2026-03-18T01:09:59.596137",
+      "timestamp": "2026-03-18T01:43:25.109439",
       "response_data": {
         "detail": [
           {
@@ -127,7 +142,7 @@
       "test": "Invalid Contact (Bad Email)",
       "success": true,
       "message": "Status: 422",
-      "timestamp": "2026-03-18T01:09:59.730266",
+      "timestamp": "2026-03-18T01:43:25.274989",
       "response_data": {
         "detail": [
           {
@@ -149,7 +164,7 @@
       "test": "Invalid Contact (Empty Message)",
       "success": true,
       "message": "Status: 422",
-      "timestamp": "2026-03-18T01:09:59.863981",
+      "timestamp": "2026-03-18T01:43:25.400340",
       "response_data": {
         "detail": [
           {
@@ -166,6 +181,308 @@
             "url": "https://errors.pydantic.dev/2.12/v/string_too_short"
           }
         ]
+      }
+    },
+    {
+      "test": "Submit Reservation",
+      "success": true,
+      "message": "Status: 200",
+      "timestamp": "2026-03-18T01:43:25.563894",
+      "response_data": {
+        "id": "39ce380b-6eab-4dfa-9854-236c7ed5f2e1",
+        "name": "Marie Dupont",
+        "email": "marie.dupont@example.com",
+        "phone": "06 12 34 56 78",
+        "guests": 4,
+        "date": "2025-01-15",
+        "time": "19:30",
+        "message": "R\u00e9servation pour un anniversaire. Merci !",
+        "created_at": "2026-03-18T01:43:25.539233+00:00",
+        "status": "pending"
+      }
+    },
+    {
+      "test": "Verify Reservation Data",
+      "success": true,
+      "message": "Reservation data matches input",
+      "timestamp": "2026-03-18T01:43:25.564515"
+    },
+    {
+      "test": "Get Reservations",
+      "success": true,
+      "message": "Status: 200",
+      "timestamp": "2026-03-18T01:43:25.709941",
+      "response_data": [
+        {
+          "id": "39ce380b-6eab-4dfa-9854-236c7ed5f2e1",
+          "name": "Marie Dupont",
+          "email": "marie.dupont@example.com",
+          "phone": "06 12 34 56 78",
+          "guests": 4,
+          "date": "2025-01-15",
+          "time": "19:30",
+          "message": "R\u00e9servation pour un anniversaire. Merci !",
+          "created_at": "2026-03-18T01:43:25.539233+00:00",
+          "status": "pending"
+        },
+        {
+          "id": "5d5be46f-b88a-4397-99d7-c13f9981e147",
+          "name": "Test Client",
+          "email": "test@example.com",
+          "phone": "0612345678",
+          "guests": 4,
+          "date": "2026-03-25",
+          "time": "19:30",
+          "message": "Table pr\u00e8s de la fen\u00eatre svp",
+          "created_at": "2026-03-18T01:40:48.575768+00:00",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "test": "Find Created Reservation",
+      "success": true,
+      "message": "Reservation found in list",
+      "timestamp": "2026-03-18T01:43:25.710571"
+    },
+    {
+      "test": "Update Reservation Status",
+      "success": true,
+      "message": "Status: 200",
+      "timestamp": "2026-03-18T01:43:25.846566",
+      "response_data": {
+        "status": "success",
+        "message": "R\u00e9servation mise \u00e0 jour: confirmed"
+      }
+    },
+    {
+      "test": "Get Updated Reservations",
+      "success": true,
+      "message": "Status: 200",
+      "timestamp": "2026-03-18T01:43:25.975386",
+      "response_data": [
+        {
+          "id": "39ce380b-6eab-4dfa-9854-236c7ed5f2e1",
+          "name": "Marie Dupont",
+          "email": "marie.dupont@example.com",
+          "phone": "06 12 34 56 78",
+          "guests": 4,
+          "date": "2025-01-15",
+          "time": "19:30",
+          "message": "R\u00e9servation pour un anniversaire. Merci !",
+          "created_at": "2026-03-18T01:43:25.539233+00:00",
+          "status": "confirmed"
+        },
+        {
+          "id": "5d5be46f-b88a-4397-99d7-c13f9981e147",
+          "name": "Test Client",
+          "email": "test@example.com",
+          "phone": "0612345678",
+          "guests": 4,
+          "date": "2026-03-25",
+          "time": "19:30",
+          "message": "Table pr\u00e8s de la fen\u00eatre svp",
+          "created_at": "2026-03-18T01:40:48.575768+00:00",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "test": "Verify Status Update",
+      "success": true,
+      "message": "Reservation status updated to confirmed",
+      "timestamp": "2026-03-18T01:43:25.975989"
+    },
+    {
+      "test": "Cancel Reservation",
+      "success": true,
+      "message": "Status: 200",
+      "timestamp": "2026-03-18T01:43:26.108120",
+      "response_data": {
+        "status": "success",
+        "message": "R\u00e9servation mise \u00e0 jour: cancelled"
+      }
+    },
+    {
+      "test": "Invalid Reservation (Empty Name)",
+      "success": true,
+      "message": "Status: 422",
+      "timestamp": "2026-03-18T01:43:26.263484",
+      "response_data": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "name"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+              "min_length": 1
+            },
+            "url": "https://errors.pydantic.dev/2.12/v/string_too_short"
+          }
+        ]
+      }
+    },
+    {
+      "test": "Invalid Reservation (Bad Email)",
+      "success": true,
+      "message": "Status: 422",
+      "timestamp": "2026-03-18T01:43:26.411915",
+      "response_data": {
+        "detail": [
+          {
+            "type": "value_error",
+            "loc": [
+              "body",
+              "email"
+            ],
+            "msg": "value is not a valid email address: An email address must have an @-sign.",
+            "input": "invalid-email",
+            "ctx": {
+              "reason": "An email address must have an @-sign."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "test": "Invalid Reservation (0 Guests)",
+      "success": true,
+      "message": "Status: 422",
+      "timestamp": "2026-03-18T01:43:26.545338",
+      "response_data": {
+        "detail": [
+          {
+            "type": "greater_than_equal",
+            "loc": [
+              "body",
+              "guests"
+            ],
+            "msg": "Input should be greater than or equal to 1",
+            "input": 0,
+            "ctx": {
+              "ge": 1
+            },
+            "url": "https://errors.pydantic.dev/2.12/v/greater_than_equal"
+          }
+        ]
+      }
+    },
+    {
+      "test": "Invalid Reservation (Missing Fields)",
+      "success": true,
+      "message": "Status: 422",
+      "timestamp": "2026-03-18T01:43:26.676386",
+      "response_data": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "phone"
+            ],
+            "msg": "Field required",
+            "input": {
+              "name": "Test User",
+              "email": "test@example.com"
+            },
+            "url": "https://errors.pydantic.dev/2.12/v/missing"
+          },
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "guests"
+            ],
+            "msg": "Field required",
+            "input": {
+              "name": "Test User",
+              "email": "test@example.com"
+            },
+            "url": "https://errors.pydantic.dev/2.12/v/missing"
+          },
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "date"
+            ],
+            "msg": "Field required",
+            "input": {
+              "name": "Test User",
+              "email": "test@example.com"
+            },
+            "url": "https://errors.pydantic.dev/2.12/v/missing"
+          },
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "time"
+            ],
+            "msg": "Field required",
+            "input": {
+              "name": "Test User",
+              "email": "test@example.com"
+            },
+            "url": "https://errors.pydantic.dev/2.12/v/missing"
+          }
+        ]
+      }
+    },
+    {
+      "test": "Admin Login (Correct Password)",
+      "success": true,
+      "message": "Status: 200",
+      "timestamp": "2026-03-18T01:43:26.814996",
+      "response_data": {
+        "success": true,
+        "token": "13988b84-064a-4b29-aca8-c4626bb73a52",
+        "message": "Connexion r\u00e9ussie"
+      }
+    },
+    {
+      "test": "Verify Admin Login Success",
+      "success": true,
+      "message": "Login returned success=true with token",
+      "timestamp": "2026-03-18T01:43:26.815638"
+    },
+    {
+      "test": "Admin Login (Wrong Password)",
+      "success": true,
+      "message": "Status: 200",
+      "timestamp": "2026-03-18T01:43:26.997244",
+      "response_data": {
+        "success": false,
+        "token": null,
+        "message": "Mot de passe incorrect"
+      }
+    },
+    {
+      "test": "Verify Admin Login Failure",
+      "success": true,
+      "message": "Login correctly rejected wrong password",
+      "timestamp": "2026-03-18T01:43:26.997899"
+    },
+    {
+      "test": "Admin Verify (Correct Password)",
+      "success": true,
+      "message": "Status: 200",
+      "timestamp": "2026-03-18T01:43:27.126627",
+      "response_data": {
+        "valid": true
+      }
+    },
+    {
+      "test": "Admin Verify (Wrong Password)",
+      "success": true,
+      "message": "Status: 200",
+      "timestamp": "2026-03-18T01:43:27.265075",
+      "response_data": {
+        "valid": false
       }
     }
   ]

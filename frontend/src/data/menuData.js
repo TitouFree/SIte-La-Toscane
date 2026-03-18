@@ -13,195 +13,459 @@
 
 export const menuCategories = [
   {
-    id: "terroir",
-    title: "Plats du Terroir",
-    description: "Nos spécialités régionales préparées avec des produits locaux",
+    id: "salades",
+    title: "Les Salades",
+    description: "Fraîcheur et saveurs de nos salades composées",
     items: [
       {
-        name: "Cassoulet Maison",
-        description: "Haricots blancs, confit de canard, saucisse de Toulouse, lard",
-        price: "18.50"
+        name: "Salade Verte",
+        description: "Salade, tomates, oignons, olives",
+        price: "5.50"
       },
       {
-        name: "Magret de Canard",
-        description: "Magret grillé, sauce aux cèpes, pommes sarladaises",
-        price: "22.00"
+        name: "La Normande",
+        description: "Camembert gratiné accompagné de toasts et de salade verte",
+        price: "14.50"
       },
       {
-        name: "Confit de Canard",
-        description: "Cuisse confite traditionnelle, pommes de terre persillées",
-        price: "19.50"
+        name: "La Chèvre",
+        description: "Salade verte, tomates, noix, oignons frits, toasts de chèvre chaud arrosés de miel",
+        price: "14.50"
       },
       {
-        name: "Entrecôte du Quercy",
-        description: "Viande locale, sauce au Roquefort, frites maison",
-        price: "24.00"
+        name: "La Roquefort",
+        description: "Salade, tomates, noix, croûtons, roquefort, oignons, pommes, olives",
+        price: "14.50"
       },
       {
-        name: "Salade Périgourdine",
-        description: "Gésiers confits, magret fumé, noix, foie gras",
-        price: "16.50"
-      },
-      {
-        name: "Aiguillettes de Canard",
-        description: "Sauce au miel et vinaigre balsamique, légumes de saison",
-        price: "17.00"
-      }
-    ]
-  },
-  {
-    id: "pizzas",
-    title: "Pizzas Artisanales",
-    description: "Pâte maison pétrie chaque jour, cuisson au feu de bois",
-    items: [
-      {
-        name: "La Margherita",
-        description: "Sauce tomate, mozzarella, basilic frais",
-        price: "11.00"
-      },
-      {
-        name: "La Regina",
-        description: "Sauce tomate, mozzarella, jambon, champignons, olives",
-        price: "13.50"
-      },
-      {
-        name: "La Toscane",
-        description: "Crème fraîche, mozzarella, magret fumé, noix, roquette",
+        name: "La Niçoise",
+        description: "Salade, tomates, pomme de terre, oignons, poivrons, thon, anchois, œuf dur, olives",
         price: "15.50"
       },
       {
-        name: "La Quattro Formaggi",
-        description: "Mozzarella, gorgonzola, chèvre, parmesan",
+        name: "La Gerçoise",
+        description: "Salade, tomates, croûtons, gésiers, magret séché, noix",
+        price: "15.50"
+      },
+      {
+        name: "La César",
+        description: "Salade, tomates, croûtons, œuf dur, oignons, poulet pané chaud, parmesan, olives",
+        price: "16.00"
+      },
+      {
+        name: "La Guido",
+        description: "Salade, tomates, poivrons, aubergines, courgettes, artichauts, tomates confites, roquette, mozzarella Di Buffala, coppa, parmesan, olives, oignons frits, basilic",
+        price: "18.50"
+      }
+    ]
+  },
+  {
+    id: "entrees",
+    title: "Les Entrées",
+    description: "Pour bien commencer votre repas",
+    items: [
+      {
+        name: "Serrano",
+        description: "Fines tranches de jambon Serrano, beurre et condiments",
         price: "14.00"
       },
       {
-        name: "La Calzone",
-        description: "Chausson garni: sauce tomate, mozzarella, jambon, œuf",
-        price: "14.50"
-      },
-      {
-        name: "La Végétarienne",
-        description: "Sauce tomate, légumes grillés de saison, mozzarella",
-        price: "13.00"
-      },
-      {
-        name: "La Paysanne",
-        description: "Crème, pommes de terre, lardons, oignons, Reblochon",
-        price: "14.50"
-      },
-      {
-        name: "La Diavola",
-        description: "Sauce tomate, mozzarella, chorizo, piments, origan",
+        name: "Poêlon d'Escargots",
+        description: "La douzaine, préparés au beurre persillé",
         price: "14.00"
       }
     ]
   },
   {
-    id: "pastas",
-    title: "Pâtes Fraîches",
-    description: "Recettes italiennes authentiques",
+    id: "pizzas-tomate",
+    title: "Les Pizzas à la Tomate",
+    description: "Base sauce tomate, pâte maison pétrie chaque jour",
     items: [
+      {
+        name: "Margarita",
+        description: "Cantal, olives",
+        price: "10.50"
+      },
+      {
+        name: "Sicilienne",
+        description: "Anchois, oignons, câpres, olives",
+        price: "11.50"
+      },
+      {
+        name: "Romaine",
+        description: "Jambon, cantal, olives",
+        price: "12.50"
+      },
+      {
+        name: "Napolitaine",
+        description: "Anchois, oignons, cantal, olives",
+        price: "12.50"
+      },
+      {
+        name: "Regina",
+        description: "Jambon, champignons, cantal, olives",
+        price: "13.50"
+      },
+      {
+        name: "Catalane",
+        description: "Chorizo, champignons, cantal, olives",
+        price: "13.50"
+      },
+      {
+        name: "Andalouze",
+        description: "Chorizo, oignons, poivrons, cantal, olives",
+        price: "13.50"
+      },
+      {
+        name: "Vénitienne",
+        description: "Anchois, chorizo, oignons, cantal, olives",
+        price: "14.50"
+      },
+      {
+        name: "Pêcheur",
+        description: "Fruits de mer, cantal, persillade, ail",
+        price: "14.00"
+      },
+      {
+        name: "Niçoise",
+        description: "Thon, oignons, poivrons, câpres, cantal, olives",
+        price: "14.50"
+      },
+      {
+        name: "Primavera",
+        description: "Aubergines, oignons, champignons, pesto, basilic, artichauts, poivrons, cantal, olives, tomates fraîches",
+        price: "14.50"
+      },
+      {
+        name: "Orientale",
+        description: "Merguez, oignons, poivrons, cantal, olives",
+        price: "14.00"
+      },
+      {
+        name: "Toscane",
+        description: "Jambon, chorizo, champignons, poivrons, oignons, cantal, œuf, olives",
+        price: "15.50"
+      },
+      {
+        name: "Canebière",
+        description: "Bœuf haché, herbes de Provence, oignons, cantal, œuf, olives",
+        price: "15.50"
+      },
+      {
+        name: "Keema",
+        description: "Bœuf haché, ail, curry, oignons, tomates fraîches, persil, olives",
+        price: "15.80"
+      },
+      {
+        name: "Américaine",
+        description: "Bœuf haché, oignons, cantal, poivrons, olives, nappage sauce barbecue",
+        price: "15.80"
+      },
+      {
+        name: "Julie",
+        description: "Herbes de Provence, cantal, serrano, olives",
+        price: "16.20"
+      }
+    ]
+  },
+  {
+    id: "pizzas-creme",
+    title: "Les Pizzas à la Crème",
+    description: "Base crème fraîche, pâte maison pétrie chaque jour",
+    items: [
+      {
+        name: "Campagnarde",
+        description: "Lardons fumés, champignons, oignons, cantal, olives",
+        price: "14.20"
+      },
+      {
+        name: "Messina",
+        description: "Thon, artichauts, cantal, olives",
+        price: "15.40"
+      },
+      {
+        name: "Océane",
+        description: "Moules, persillade, cantal, olives",
+        price: "14.20"
+      },
+      {
+        name: "Lorraine",
+        description: "Lardons fumés, champignons, pomme de terre, oignons, cantal, olives",
+        price: "14.60"
+      },
+      {
+        name: "Provençale",
+        description: "Tomates fraîches, aubergines, cantal, basilic, olives",
+        price: "14.80"
+      },
+      {
+        name: "Nordika",
+        description: "Tranches de tomate, saumon fumé, cantal, olives, persil",
+        price: "16.80"
+      },
+      {
+        name: "Hawaïenne",
+        description: "Jambon, ananas frais, cantal, olives",
+        price: "15.80"
+      },
+      {
+        name: "Poulette",
+        description: "Poulet, moutarde, poivrons, oignons, cantal, olives",
+        price: "15.80"
+      },
+      {
+        name: "Kebab",
+        description: "Poulet rôti épices kebab, tomates fraîches, poivrons, oignons, cantal, olives, sauce blanche",
+        price: "16.20"
+      },
+      {
+        name: "Gascone",
+        description: "Magret fumé, champignons, oignons, cantal, olives",
+        price: "16.50"
+      },
+      {
+        name: "Reblochon",
+        description: "Lardons fumés, oignons, reblochon, olives",
+        price: "16.50"
+      }
+    ]
+  },
+  {
+    id: "pizzas-mixtes",
+    title: "Les Pizzas Crème ou Tomate",
+    description: "Au choix base crème ou tomate",
+    items: [
+      {
+        name: "Seguin",
+        description: "Chèvre, miel, cantal, olives",
+        price: "14.80"
+      },
+      {
+        name: "Saint Tropez",
+        description: "Chèvre, basilic, cantal, olives",
+        price: "14.80"
+      },
+      {
+        name: "Fromagère",
+        description: "Roquefort, chèvre, cantal, olives",
+        price: "15.20"
+      }
+    ]
+  },
+  {
+    id: "pates",
+    title: "Les Pâtes",
+    description: "Tagliatelles et lasagnes maison",
+    items: [
+      {
+        name: "Tagliatelles Bolognaise",
+        description: "Sauce à la viande mijotée",
+        price: "11.00"
+      },
       {
         name: "Tagliatelles Carbonara",
         description: "Crème, lardons, œuf, parmesan",
-        price: "13.50"
+        price: "12.50"
       },
       {
-        name: "Penne all'Arrabiata",
-        description: "Sauce tomate épicée, ail, basilic",
-        price: "12.00"
-      },
-      {
-        name: "Lasagnes Maison",
-        description: "Bœuf mijoté, béchamel, parmesan gratiné",
-        price: "14.50"
-      },
-      {
-        name: "Spaghetti Bolognaise",
-        description: "Sauce à la viande mijotée, parmesan",
-        price: "13.00"
-      }
-    ]
-  },
-  {
-    id: "salades",
-    title: "Salades Gourmandes",
-    description: "Fraîcheur et saveurs",
-    items: [
-      {
-        name: "Salade César",
-        description: "Poulet grillé, parmesan, croûtons, sauce César maison",
+        name: "Tagliatelles au Roquefort",
+        description: "Sauce crémeuse au roquefort",
         price: "14.00"
       },
       {
-        name: "Salade Chèvre Chaud",
-        description: "Toasts de chèvre, miel, noix, lardons",
-        price: "13.50"
+        name: "Tagliatelles au Basilic Coppa et Parmesan",
+        description: "Basilic frais, coppa, copeaux de parmesan",
+        price: "15.00"
       },
       {
-        name: "Salade Italienne",
-        description: "Mozzarella di Bufala, tomates, jambon de Parme, roquette",
+        name: "Tagliatelles au Saumon",
+        description: "Saumon fumé, sauce à l'oseille",
+        price: "15.00"
+      },
+      {
+        name: "Lasagnes Bolognaise",
+        description: "Tomates, oignons, bœuf haché, herbes de Provence, cantal",
+        price: "11.00"
+      },
+      {
+        name: "Lasagnes Carbonara",
+        description: "Champignons, œuf, lardons, oignons, crème fraîche, cantal",
+        price: "12.00"
+      },
+      {
+        name: "Lasagnes au Saumon",
+        description: "Tomates, crème fraîche, saumon fumé, épinards, sauce à l'oseille, cantal",
+        price: "12.50"
+      }
+    ]
+  },
+  {
+    id: "viandes",
+    title: "Les Viandes",
+    description: "Accompagnées de salade et frites",
+    items: [
+      {
+        name: "Steak Haché Frais",
+        description: "180g de bœuf haché 5% MG",
+        price: "10.90"
+      },
+      {
+        name: "Steak Haché avec Œuf à Cheval",
+        description: "180g de bœuf haché 5% MG avec œuf",
+        price: "11.90"
+      },
+      {
+        name: "Andouillette Grillée",
+        description: "140g environ",
+        price: "12.00"
+      },
+      {
+        name: "Andouillette Grillée Double",
+        description: "280g environ",
+        price: "16.00"
+      },
+      {
+        name: "Tartare",
+        description: "180g bœuf haché 5% MG préparé par les soins du chef",
         price: "14.50"
+      },
+      {
+        name: "Entrecôte",
+        description: "280g environ",
+        price: "15.50"
+      },
+      {
+        name: "Cuisse de Canard Confite",
+        description: "Servie avec frites et salade verte",
+        price: "15.50"
       }
     ]
   },
   {
-    id: "desserts",
-    title: "Desserts Maison",
-    description: "Douceurs préparées par nos soins",
+    id: "hamburgers",
+    title: "Les Hamburgers",
+    description: "Servis sur planche avec panier de frites",
     items: [
       {
-        name: "Croustade aux Pommes",
-        description: "Pâtisserie traditionnelle du Sud-Ouest, glace vanille",
-        price: "7.50"
+        name: "Le Classico",
+        description: "Bœuf haché, tranches d'oignons, tomate fraîche, cheddar, cornichons aigre-doux, salade et sauce maison",
+        price: "15.50"
       },
       {
-        name: "Tiramisu",
-        description: "Recette italienne traditionnelle, café et mascarpone",
-        price: "7.00"
-      },
+        name: "Le Hamburger Aveyronnais",
+        description: "Le même que le Classico avec le steak arrosé de sauce roquefort maison (servi sur ardoise)",
+        price: "17.50"
+      }
+    ]
+  },
+  {
+    id: "plats-four",
+    title: "Les Plats au Four",
+    description: "Accompagnés de salade",
+    items: [
       {
-        name: "Fondant au Chocolat",
-        description: "Cœur coulant, crème anglaise",
-        price: "8.00"
-      },
+        name: "Gratin d'Aubergines",
+        description: "Tomates, bœuf haché, aubergines, champignons, cantal et parmesan",
+        price: "12.50"
+      }
+    ]
+  },
+  {
+    id: "menus",
+    title: "Les Menus",
+    description: "Formules complètes",
+    items: [
       {
-        name: "Crème Brûlée",
-        description: "Vanille de Madagascar, caramel craquant",
-        price: "6.50"
-      },
-      {
-        name: "Panna Cotta",
-        description: "Coulis de fruits rouges de saison",
-        price: "6.50"
-      },
-      {
-        name: "Assiette de Fromages",
-        description: "Sélection de fromages régionaux, confiture de figues",
+        name: "Le Bambino",
+        description: "Jusqu'à 12 ans - Plat au choix (Burger avec frites, pâtes bolognaise/carbonara ou pizza) + Dessert au choix (Mousse au chocolat, sundae vanille/caramel, bâtonnet glacé) + Boisson (Sirop, soda ou jus de fruit)",
         price: "9.00"
+      },
+      {
+        name: "Menu La Toscane",
+        description: "Entrée au choix (Salade de chèvre chaud, salade roquefort ou salade gerçoise) + Plat au choix",
+        price: "21.50"
       }
     ]
   },
   {
-    id: "saison",
-    title: "Suggestions de Saison",
-    description: "Nos créations selon l'arrivage et les produits du moment",
+    id: "supplements",
+    title: "Suppléments",
+    description: "Options supplémentaires",
     items: [
       {
-        name: "Velouté du Jour",
-        description: "Selon l'inspiration du chef et les légumes de saison",
-        price: "6.50"
+        name: "Supplément Mozzarella",
+        description: "Pour vos pizzas",
+        price: "2.00"
       },
       {
-        name: "Poisson du Marché",
-        description: "Préparation du jour, légumes de saison",
-        price: "Sur demande"
+        name: "Supplément Roquette",
+        description: "Pour vos pizzas",
+        price: "1.80"
       },
       {
-        name: "Suggestion du Chef",
-        description: "Plat créatif selon l'humeur et l'arrivage",
-        price: "Sur demande"
+        name: "Supplément Sauce Roquefort",
+        description: "Pour vos viandes",
+        price: "2.00"
       }
+    ]
+  }
+];
+
+/**
+ * Carte des Vins
+ */
+export const wineCategories = [
+  {
+    id: "vins-rouges",
+    title: "Vins Rouges",
+    items: [
+      { name: "Côte du Rhône rouge", volume: "37.5cl", price: "7.50" },
+      { name: "Côte du Rhône rouge", volume: "75cl", price: "13.80" },
+      { name: "Chianti Giullari rouge", volume: "37.5cl", price: "8.50" },
+      { name: "Chianti Giullari rouge", volume: "75cl", price: "15.50" },
+      { name: "Lambrusco rouge sec", volume: "75cl", price: "15.50" },
+      { name: "Pic Saint Loup rouge", volume: "50cl", price: "14.50" },
+      { name: "Pic Saint Loup rouge", volume: "75cl", price: "21.50" },
+      { name: "La Réserve de Jeanne Château Ventenac (Cabardes)", volume: "75cl", price: "19.00" }
+    ]
+  },
+  {
+    id: "vins-roses",
+    title: "Vins Rosés",
+    items: [
+      { name: "Provence Cuvée Saint Tropez rosé", volume: "37.5cl", price: "11.50" },
+      { name: "Provence Cuvée Saint Tropez rosé", volume: "75cl", price: "19.50" },
+      { name: "Côte de Provence M Minuty rosé", volume: "75cl", price: "29.50" },
+      { name: "Lambrusco rosé", volume: "75cl", price: "15.50" },
+      { name: "Terre Marine gris (Var)", volume: "75cl", price: "14.80" }
+    ]
+  },
+  {
+    id: "vins-blancs",
+    title: "Vins Blancs",
+    items: [
+      { name: "Cuvée d'Amélie (blanc moelleux)", volume: "75cl", price: "14.00" },
+      { name: "Côte de Gascogne (blanc sec)", volume: "75cl", price: "16.50" }
+    ]
+  },
+  {
+    id: "pichets",
+    title: "Pichets & Verres",
+    items: [
+      { name: "Pichet vins de pays (rouge, rosé, blanc)", volume: "25cl", price: "3.00" },
+      { name: "Pichet vins de pays (rouge, rosé, blanc)", volume: "50cl", price: "6.00" },
+      { name: "Pichet vins de pays (rouge, rosé, blanc)", volume: "100cl", price: "9.80" },
+      { name: "Vin au verre - Côte du Rhône", volume: "16cl", price: "4.00" },
+      { name: "Vin au verre - Provence rosé", volume: "16cl", price: "4.00" },
+      { name: "Pichet de Sangria", volume: "75cl", price: "10.50" }
+    ]
+  },
+  {
+    id: "champagne",
+    title: "Champagne",
+    items: [
+      { name: "Champagne brut", volume: "37.5cl", price: "24.00" },
+      { name: "Champagne brut", volume: "75cl", price: "42.00" }
     ]
   }
 ];
@@ -239,11 +503,12 @@ export const restaurantInfo = {
   social: {
     facebook: "https://www.facebook.com/p/La-Toscane-100063922808554/",
     instagram: null,
-    google: "https://maps.app.goo.gl/z5EEpcD4PpU9MyLJ6"
+    google: "https://www.google.com/maps/place/La+Toscane/@43.8452491,1.4947633,17z/data=!4m8!3m7!1s0x12ac1f3a2eea193b:0xd1fd134382c284d!8m2!3d43.8452491!4d1.4973382!9m1!1b1!16s%2Fg%2F1hbpwnrpj",
+    tripadvisor: "https://www.tripadvisor.fr/Restaurant_Review-g1945738-d7972134-Reviews-La_Toscane-Villemur_sur_Tarn_Haute_Garonne_Occitanie.html"
   },
   
   mapUrl: "https://maps.app.goo.gl/z5EEpcD4PpU9MyLJ6",
-  mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.5!2d1.5!3d43.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12ae91a2f6a7b8c9%3A0x0!2zTGEgVG9zY2FuZQ!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
+  mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.5!2d1.4947633!3d43.8452491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12ac1f3a2eea193b%3A0xd1fd134382c284d!2sLa%20Toscane!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
 };
 
 /**

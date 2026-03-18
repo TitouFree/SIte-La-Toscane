@@ -1,14 +1,16 @@
 import { useState, useEffect } from "react";
 import "@/App.css";
+import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Toaster, toast } from "sonner";
 import { 
   Phone, MapPin, Clock, Facebook, Star, Menu, X, 
   ChevronRight, Mail, User, MessageSquare, ExternalLink,
-  Utensils, Pizza, Cake, Leaf
+  Utensils, Pizza, Cake, Leaf, Users, Calendar, Wine, Salad,
+  Beef, ChefHat, LogOut, Check, XCircle, Eye
 } from "lucide-react";
 import { Button } from "./components/ui/button";
-import { Card, CardContent } from "./components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "./components/ui/card";
 import { Input } from "./components/ui/input";
 import { Textarea } from "./components/ui/textarea";
 import { Label } from "./components/ui/label";
@@ -21,9 +23,17 @@ import {
   CarouselPrevious,
 } from "./components/ui/carousel";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from "./components/ui/sheet";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./components/ui/select";
 
 import { 
   menuCategories, 
+  wineCategories,
   restaurantInfo, 
   reviews, 
   galleryImages,
@@ -308,10 +318,17 @@ const MenuSection = () => {
 
   const getCategoryIcon = (id) => {
     switch(id) {
-      case "terroir": return <Utensils className="h-5 w-5" />;
-      case "pizzas": return <Pizza className="h-5 w-5" />;
-      case "desserts": return <Cake className="h-5 w-5" />;
-      case "saison": return <Leaf className="h-5 w-5" />;
+      case "salades": return <Salad className="h-5 w-5" />;
+      case "entrees": return <ChefHat className="h-5 w-5" />;
+      case "pizzas-tomate": 
+      case "pizzas-creme":
+      case "pizzas-mixtes": return <Pizza className="h-5 w-5" />;
+      case "pates":
+      case "plats-four": return <Utensils className="h-5 w-5" />;
+      case "viandes":
+      case "hamburgers": return <Beef className="h-5 w-5" />;
+      case "menus": return <ChefHat className="h-5 w-5" />;
+      case "supplements": return <Leaf className="h-5 w-5" />;
       default: return <Utensils className="h-5 w-5" />;
     }
   };
@@ -338,21 +355,23 @@ const MenuSection = () => {
         </div>
 
         {/* Category Tabs */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        <div className="flex flex-wrap justify-center gap-2 mb-12">
           {menuCategories.map((category) => (
             <Button
               key={category.id}
               onClick={() => setActiveCategory(category.id)}
               data-testid={`menu-tab-${category.id}`}
               variant={activeCategory === category.id ? "default" : "outline"}
-              className={`rounded-full px-6 transition-all ${
+              size="sm"
+              className={`rounded-full px-4 transition-all ${
                 activeCategory === category.id 
                   ? "bg-terracotta hover:bg-terracotta-dark text-white" 
                   : "border-terracotta text-terracotta hover:bg-terracotta/10"
               }`}
             >
               {getCategoryIcon(category.id)}
-              <span className="ml-2">{category.title}</span>
+              <span className="ml-2 hidden sm:inline">{category.title}</span>
+              <span className="ml-2 sm:hidden">{category.title.split(' ')[0]}</span>
             </Button>
           ))}
         </div>
@@ -367,14 +386,14 @@ const MenuSection = () => {
             <p className="text-center font-body text-stone-muted mb-8 italic">
               {category.description}
             </p>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 gap-4">
               {category.items.map((item, index) => (
                 <Card 
                   key={index} 
                   className="menu-card rounded-2xl border-none"
                   data-testid={`menu-item-${category.id}-${index}`}
                 >
-                  <CardContent className="p-6">
+                  <CardContent className="p-5">
                     <div className="flex justify-between items-start gap-4">
                       <div className="flex-1">
                         <h4 className="font-heading text-lg font-semibold text-stone-warm">
@@ -395,17 +414,19 @@ const MenuSection = () => {
           </div>
         ))}
 
-        {/* Featured Image */}
+        {/* Wine Section Link */}
         <div className="mt-16 text-center">
-          <div className="inline-block relative">
-            <img
-              src="https://images.unsplash.com/photo-1717883235373-ef10b2a745a3?w=600&q=80"
-              alt="Pizza artisanale La Toscane"
-              className="rounded-2xl shadow-warm-lg max-w-md w-full"
-            />
-            <div className="absolute -bottom-4 -right-4 bg-terracotta text-white px-6 py-3 rounded-full font-accent text-xl">
-              Fait maison !
-            </div>
+          <div className="inline-block bg-stone-bg rounded-2xl p-8 shadow-warm">
+            <Wine className="h-12 w-12 text-terracotta mx-auto mb-4" />
+            <h3 className="font-heading text-xl font-semibold text-stone-warm mb-2">
+              Carte des Vins
+            </h3>
+            <p className="font-body text-stone-muted mb-4">
+              Vins rouges, rosés, blancs et champagne
+            </p>
+            <p className="font-body text-sm text-terracotta">
+              Demandez notre carte des vins en salle
+            </p>
           </div>
         </div>
       </div>
@@ -532,24 +553,32 @@ const ReviewsSection = () => {
         <div 
           id="google-reviews-widget" 
           data-testid="google-reviews-widget"
-          className="mt-8"
+          className="mt-12 p-8 bg-stone-bg rounded-2xl text-center"
         >
           {/* 
             =====================================================
             ESPACE RÉSERVÉ POUR WIDGET GOOGLE REVIEWS
             =====================================================
-            Un développeur peut intégrer ici un widget externe
-            qui affiche les avis Google (ex: ElfSight, Tagembed)
+            Vous pouvez coller ici un script de widget tiers
+            (ex: ElfSight, Tagembed, SociableKIT) pour afficher
+            automatiquement vos derniers avis Google.
+            
+            Exemple d'intégration ElfSight:
+            <script src="https://static.elfsight.com/platform/platform.js" data-use-service-core defer></script>
+            <div class="elfsight-app-xxxxx"></div>
             =====================================================
           */}
+          <p className="font-body text-stone-muted text-sm">
+            Widget Google Reviews - Intégration disponible
+          </p>
         </div>
 
-        {/* Google Buttons */}
+        {/* Review Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-10">
           <Button
             asChild
             data-testid="voir-avis-google-btn"
-            className="bg-terracotta hover:bg-terracotta-dark text-white rounded-full px-8"
+            className="bg-terracotta hover:bg-terracotta-dark text-white rounded-full px-6"
           >
             <a 
               href={restaurantInfo.social.google} 
@@ -564,7 +593,7 @@ const ReviewsSection = () => {
             asChild
             data-testid="laisser-avis-google-btn"
             variant="outline"
-            className="border-terracotta text-terracotta hover:bg-terracotta/10 rounded-full px-8"
+            className="border-terracotta text-terracotta hover:bg-terracotta/10 rounded-full px-6"
           >
             <a 
               href={restaurantInfo.social.google} 
@@ -575,6 +604,21 @@ const ReviewsSection = () => {
               <Star className="ml-2 h-4 w-4" />
             </a>
           </Button>
+          <Button
+            asChild
+            data-testid="voir-avis-tripadvisor-btn"
+            variant="outline"
+            className="border-[#00AA6C] text-[#00AA6C] hover:bg-[#00AA6C]/10 rounded-full px-6"
+          >
+            <a 
+              href={restaurantInfo.social.tripadvisor} 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              Voir les avis sur Tripadvisor
+              <ExternalLink className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
         </div>
       </div>
     </section>
@@ -582,13 +626,16 @@ const ReviewsSection = () => {
 };
 
 // ==========================================
-// CONTACT SECTION
+// CONTACT & RESERVATION SECTION
 // ==========================================
 const ContactSection = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
+    guests: "2",
+    date: "",
+    time: "",
     message: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -600,20 +647,49 @@ const ContactSection = () => {
     }));
   };
 
+  const handleSelectChange = (name, value) => {
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
     
     try {
-      await axios.post(`${API}/contact`, formData);
-      toast.success("Message envoyé avec succès ! Nous vous répondrons rapidement.");
-      setFormData({ name: "", email: "", phone: "", message: "" });
+      await axios.post(`${API}/reservations`, {
+        ...formData,
+        guests: parseInt(formData.guests)
+      });
+      toast.success("Réservation envoyée avec succès ! Nous vous contacterons rapidement pour confirmer.");
+      setFormData({ name: "", email: "", phone: "", guests: "2", date: "", time: "", message: "" });
     } catch (error) {
-      toast.error("Une erreur est survenue. Veuillez réessayer.");
+      toast.error("Une erreur est survenue. Veuillez réessayer ou nous appeler directement.");
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  // Generate time options
+  const timeOptions = [
+    { value: "12:00", label: "12h00" },
+    { value: "12:15", label: "12h15" },
+    { value: "12:30", label: "12h30" },
+    { value: "12:45", label: "12h45" },
+    { value: "13:00", label: "13h00" },
+    { value: "13:15", label: "13h15" },
+    { value: "13:30", label: "13h30" },
+    { value: "19:00", label: "19h00" },
+    { value: "19:15", label: "19h15" },
+    { value: "19:30", label: "19h30" },
+    { value: "19:45", label: "19h45" },
+    { value: "20:00", label: "20h00" },
+    { value: "20:15", label: "20h15" },
+    { value: "20:30", label: "20h30" },
+    { value: "21:00", label: "21h00" },
+  ];
 
   return (
     <section
@@ -628,7 +704,7 @@ const ContactSection = () => {
             Venez nous voir
           </span>
           <h2 className="font-heading text-3xl md:text-5xl font-semibold text-stone-warm mt-2 mb-4">
-            Contact & Réservations
+            Réservations & Contact
           </h2>
           <div className="decorative-line decorative-line-center" />
         </div>
@@ -660,7 +736,7 @@ const ContactSection = () => {
                   <h4 className="font-heading font-semibold text-stone-warm mb-1">Téléphone</h4>
                   <a 
                     href={`tel:${restaurantInfo.phone.replace(/\s/g, '')}`}
-                    className="font-body text-terracotta hover:underline"
+                    className="font-body text-terracotta hover:underline text-lg font-semibold"
                     data-testid="phone-link"
                   >
                     {restaurantInfo.phone}
@@ -686,7 +762,7 @@ const ContactSection = () => {
             {/* Map */}
             <div className="map-container h-[300px]">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.5!2d1.5!3d43.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12ae91a2f6a7b8c9%3A0x0!2zTGEgVG9zY2FuZQ!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
+                src={restaurantInfo.mapEmbed}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -710,34 +786,54 @@ const ContactSection = () => {
             </Button>
           </div>
 
-          {/* Contact Form */}
+          {/* Reservation Form */}
           <Card className="bg-warmWhite border-none shadow-warm-lg rounded-2xl">
             <CardContent className="p-8">
               <h3 className="font-heading text-2xl font-semibold text-stone-warm mb-6">
                 Réservez votre table
               </h3>
-              <form onSubmit={handleSubmit} className="contact-form space-y-5">
-                <div className="space-y-2">
-                  <Label htmlFor="name" className="text-stone-warm flex items-center gap-2">
-                    <User className="h-4 w-4" />
-                    Nom
-                  </Label>
-                  <Input
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Votre nom"
-                    required
-                    data-testid="contact-name-input"
-                    className="rounded-xl border-2 focus:border-terracotta"
-                  />
+              <form onSubmit={handleSubmit} className="contact-form space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="name" className="text-stone-warm flex items-center gap-2">
+                      <User className="h-4 w-4" />
+                      Nom *
+                    </Label>
+                    <Input
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Votre nom"
+                      required
+                      data-testid="reservation-name-input"
+                      className="rounded-xl border-2 focus:border-terracotta"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="phone" className="text-stone-warm flex items-center gap-2">
+                      <Phone className="h-4 w-4" />
+                      Téléphone *
+                    </Label>
+                    <Input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="06 12 34 56 78"
+                      required
+                      data-testid="reservation-phone-input"
+                      className="rounded-xl border-2 focus:border-terracotta"
+                    />
+                  </div>
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="email" className="text-stone-warm flex items-center gap-2">
                     <Mail className="h-4 w-4" />
-                    Email
+                    Email *
                   </Label>
                   <Input
                     id="email"
@@ -747,42 +843,79 @@ const ContactSection = () => {
                     onChange={handleChange}
                     placeholder="votre@email.com"
                     required
-                    data-testid="contact-email-input"
+                    data-testid="reservation-email-input"
                     className="rounded-xl border-2 focus:border-terracotta"
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-stone-warm flex items-center gap-2">
-                    <Phone className="h-4 w-4" />
-                    Téléphone
-                  </Label>
-                  <Input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="06 12 34 56 78"
-                    data-testid="contact-phone-input"
-                    className="rounded-xl border-2 focus:border-terracotta"
-                  />
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="guests" className="text-stone-warm flex items-center gap-2">
+                      <Users className="h-4 w-4" />
+                      Personnes *
+                    </Label>
+                    <Select value={formData.guests} onValueChange={(v) => handleSelectChange('guests', v)}>
+                      <SelectTrigger data-testid="reservation-guests-select" className="rounded-xl border-2">
+                        <SelectValue placeholder="2" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {[1,2,3,4,5,6,7,8,9,10,11,12].map(n => (
+                          <SelectItem key={n} value={n.toString()}>{n} {n === 1 ? 'personne' : 'personnes'}</SelectItem>
+                        ))}
+                        <SelectItem value="13">Plus de 12 (nous contacter)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="date" className="text-stone-warm flex items-center gap-2">
+                      <Calendar className="h-4 w-4" />
+                      Date *
+                    </Label>
+                    <Input
+                      id="date"
+                      name="date"
+                      type="date"
+                      value={formData.date}
+                      onChange={handleChange}
+                      required
+                      data-testid="reservation-date-input"
+                      className="rounded-xl border-2 focus:border-terracotta"
+                      min={new Date().toISOString().split('T')[0]}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="time" className="text-stone-warm flex items-center gap-2">
+                      <Clock className="h-4 w-4" />
+                      Heure *
+                    </Label>
+                    <Select value={formData.time} onValueChange={(v) => handleSelectChange('time', v)}>
+                      <SelectTrigger data-testid="reservation-time-select" className="rounded-xl border-2">
+                        <SelectValue placeholder="Heure" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {timeOptions.map(opt => (
+                          <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="message" className="text-stone-warm flex items-center gap-2">
                     <MessageSquare className="h-4 w-4" />
-                    Message
+                    Message (optionnel)
                   </Label>
                   <Textarea
                     id="message"
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Votre message, demande de réservation, nombre de personnes, date souhaitée..."
-                    rows={4}
-                    required
-                    data-testid="contact-message-input"
+                    placeholder="Allergies, occasion spéciale, demandes particulières..."
+                    rows={3}
+                    data-testid="reservation-message-input"
                     className="rounded-xl border-2 focus:border-terracotta resize-none"
                   />
                 </div>
@@ -790,11 +923,15 @@ const ContactSection = () => {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  data-testid="contact-submit-btn"
+                  data-testid="reservation-submit-btn"
                   className="w-full bg-terracotta hover:bg-terracotta-dark text-white rounded-full py-6 text-lg"
                 >
-                  {isSubmitting ? "Envoi en cours..." : "Envoyer le message"}
+                  {isSubmitting ? "Envoi en cours..." : "Envoyer la demande de réservation"}
                 </Button>
+
+                <p className="text-sm text-stone-muted text-center">
+                  Nous vous contacterons pour confirmer votre réservation
+                </p>
               </form>
             </CardContent>
           </Card>
@@ -920,6 +1057,272 @@ const Footer = () => {
 };
 
 // ==========================================
+// ADMIN PAGE
+// ==========================================
+const AdminPage = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [password, setPassword] = useState("");
+  const [reservations, setReservations] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    
+    try {
+      const response = await axios.post(`${API}/admin/login`, { password });
+      if (response.data.success) {
+        setIsAuthenticated(true);
+        localStorage.setItem('adminToken', response.data.token);
+        fetchReservations();
+      } else {
+        setError(response.data.message);
+      }
+    } catch (err) {
+      setError("Erreur de connexion");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchReservations = async () => {
+    try {
+      const response = await axios.get(`${API}/reservations`);
+      setReservations(response.data);
+    } catch (err) {
+      console.error("Error fetching reservations:", err);
+    }
+  };
+
+  const updateStatus = async (id, status) => {
+    try {
+      await axios.patch(`${API}/reservations/${id}/status?status=${status}`);
+      fetchReservations();
+      toast.success(`Réservation ${status === 'confirmed' ? 'confirmée' : 'annulée'}`);
+    } catch (err) {
+      toast.error("Erreur lors de la mise à jour");
+    }
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    localStorage.removeItem('adminToken');
+  };
+
+  const getStatusBadge = (status) => {
+    switch(status) {
+      case 'confirmed':
+        return <span className="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs">Confirmée</span>;
+      case 'cancelled':
+        return <span className="px-2 py-1 bg-red-100 text-red-800 rounded-full text-xs">Annulée</span>;
+      default:
+        return <span className="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs">En attente</span>;
+    }
+  };
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-[#FFFBEB] flex items-center justify-center p-4">
+        <Card className="w-full max-w-md shadow-warm-lg rounded-2xl">
+          <CardHeader className="text-center">
+            <CardTitle className="font-heading text-2xl text-terracotta">
+              Administration La Toscane
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="admin-password">Mot de passe</Label>
+                <Input
+                  id="admin-password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Entrez le mot de passe"
+                  data-testid="admin-password-input"
+                  className="rounded-xl border-2"
+                />
+              </div>
+              {error && <p className="text-red-500 text-sm">{error}</p>}
+              <Button
+                type="submit"
+                disabled={loading}
+                data-testid="admin-login-btn"
+                className="w-full bg-terracotta hover:bg-terracotta-dark text-white rounded-full"
+              >
+                {loading ? "Connexion..." : "Se connecter"}
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => navigate('/')}
+                className="w-full text-stone-muted"
+              >
+                Retour au site
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#FFFBEB]">
+      <Toaster position="top-center" />
+      
+      {/* Admin Header */}
+      <header className="bg-terracotta text-white py-4 px-6">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+          <h1 className="font-heading text-xl font-bold">Administration - La Toscane</h1>
+          <div className="flex gap-4">
+            <Button
+              variant="ghost"
+              onClick={() => navigate('/')}
+              className="text-white hover:bg-white/10"
+            >
+              <Eye className="h-4 w-4 mr-2" />
+              Voir le site
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={handleLogout}
+              className="text-white hover:bg-white/10"
+            >
+              <LogOut className="h-4 w-4 mr-2" />
+              Déconnexion
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      {/* Admin Content */}
+      <main className="max-w-7xl mx-auto p-6">
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="font-heading text-2xl text-stone-warm">
+            Réservations ({reservations.length})
+          </h2>
+          <Button onClick={fetchReservations} variant="outline" className="border-terracotta text-terracotta">
+            Actualiser
+          </Button>
+        </div>
+
+        {reservations.length === 0 ? (
+          <Card className="p-8 text-center">
+            <p className="text-stone-muted">Aucune réservation pour le moment</p>
+          </Card>
+        ) : (
+          <div className="space-y-4">
+            {reservations.map((res) => (
+              <Card key={res.id} className="shadow-warm rounded-xl" data-testid={`reservation-${res.id}`}>
+                <CardContent className="p-6">
+                  <div className="flex flex-wrap justify-between items-start gap-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3">
+                        <h3 className="font-heading text-lg font-semibold text-stone-warm">
+                          {res.name}
+                        </h3>
+                        {getStatusBadge(res.status)}
+                      </div>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                        <div>
+                          <span className="text-stone-muted">Date:</span>
+                          <p className="font-semibold">{res.date}</p>
+                        </div>
+                        <div>
+                          <span className="text-stone-muted">Heure:</span>
+                          <p className="font-semibold">{res.time}</p>
+                        </div>
+                        <div>
+                          <span className="text-stone-muted">Personnes:</span>
+                          <p className="font-semibold">{res.guests}</p>
+                        </div>
+                        <div>
+                          <span className="text-stone-muted">Téléphone:</span>
+                          <p className="font-semibold">
+                            <a href={`tel:${res.phone}`} className="text-terracotta hover:underline">
+                              {res.phone}
+                            </a>
+                          </p>
+                        </div>
+                      </div>
+                      <p className="text-sm">
+                        <span className="text-stone-muted">Email:</span>{" "}
+                        <a href={`mailto:${res.email}`} className="text-terracotta hover:underline">
+                          {res.email}
+                        </a>
+                      </p>
+                      {res.message && (
+                        <p className="text-sm bg-stone-bg p-3 rounded-lg mt-2">
+                          <span className="text-stone-muted">Message:</span> {res.message}
+                        </p>
+                      )}
+                      <p className="text-xs text-stone-muted">
+                        Reçue le: {new Date(res.created_at).toLocaleString('fr-FR')}
+                      </p>
+                    </div>
+                    
+                    <div className="flex gap-2">
+                      {res.status !== 'confirmed' && (
+                        <Button
+                          onClick={() => updateStatus(res.id, 'confirmed')}
+                          size="sm"
+                          className="bg-green-600 hover:bg-green-700 text-white rounded-full"
+                          data-testid={`confirm-${res.id}`}
+                        >
+                          <Check className="h-4 w-4 mr-1" />
+                          Confirmer
+                        </Button>
+                      )}
+                      {res.status !== 'cancelled' && (
+                        <Button
+                          onClick={() => updateStatus(res.id, 'cancelled')}
+                          size="sm"
+                          variant="outline"
+                          className="border-red-500 text-red-500 hover:bg-red-50 rounded-full"
+                          data-testid={`cancel-${res.id}`}
+                        >
+                          <XCircle className="h-4 w-4 mr-1" />
+                          Annuler
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+};
+
+// ==========================================
+// HOME PAGE
+// ==========================================
+const HomePage = () => {
+  return (
+    <>
+      <Navigation />
+      <main>
+        <HeroSection />
+        <AboutSection />
+        <MenuSection />
+        <GallerySection />
+        <ReviewsSection />
+        <ContactSection />
+        <SocialSection />
+      </main>
+      <Footer />
+    </>
+  );
+};
+
+// ==========================================
 // MAIN APP
 // ==========================================
 function App() {
@@ -935,17 +1338,12 @@ function App() {
           }
         }}
       />
-      <Navigation />
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <MenuSection />
-        <GallerySection />
-        <ReviewsSection />
-        <ContactSection />
-        <SocialSection />
-      </main>
-      <Footer />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/admin" element={<AdminPage />} />
+        </Routes>
+      </BrowserRouter>
     </div>
   );
 }
