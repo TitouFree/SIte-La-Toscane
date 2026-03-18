@@ -774,16 +774,28 @@ const ContactSection = () => {
               />
             </div>
 
-            <Button
-              asChild
-              className="w-full bg-terracotta hover:bg-terracotta-dark text-white rounded-full"
-              data-testid="open-maps-btn"
-            >
-              <a href={restaurantInfo.mapUrl} target="_blank" rel="noopener noreferrer">
-                Obtenir l'itinéraire
-                <ExternalLink className="ml-2 h-4 w-4" />
-              </a>
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Button
+                asChild
+                className="flex-1 bg-terracotta hover:bg-terracotta-dark text-white rounded-full"
+                data-testid="open-maps-btn"
+              >
+                <a href={restaurantInfo.mapUrl} target="_blank" rel="noopener noreferrer">
+                  <MapPin className="mr-2 h-4 w-4" />
+                  Itinéraire Google Maps
+                </a>
+              </Button>
+              <Button
+                asChild
+                className="flex-1 bg-[#33CCFF] hover:bg-[#00B2E8] text-white rounded-full"
+                data-testid="open-waze-btn"
+              >
+                <a href="https://waze.com/ul?ll=43.8452491,1.4973382&navigate=yes" target="_blank" rel="noopener noreferrer">
+                  <ExternalLink className="mr-2 h-4 w-4" />
+                  Itinéraire Waze
+                </a>
+              </Button>
+            </div>
           </div>
 
           {/* Reservation Form */}
