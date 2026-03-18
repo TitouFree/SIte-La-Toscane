@@ -508,7 +508,7 @@ export const restaurantInfo = {
   },
   
   mapUrl: "https://www.google.com/maps/place/La+Toscane/@43.8452491,1.4947633,17z/data=!3m1!4b1!4m16!1m9!3m8!1s0x12ac1f3a2eea193b:0xd1fd134382c284d!2sLa+Toscane!8m2!3d43.8452491!4d1.4973382!9m1!1b1!16s%2Fg%2F1hbpwnrpj!3m5!1s0x12ac1f3a2eea193b:0xd1fd134382c284d!8m2!3d43.8452491!4d1.4973382!16s%2Fg%2F1hbpwnrpj?entry=ttu",
-  mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.5!2d1.4947633!3d43.8452491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12ac1f3a2eea193b%3A0xd1fd134382c284d!2sLa%20Toscane!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
+  mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.4680611844074!2d1.4947633!3d43.8452491!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12ac1f3a2eea193b%3A0xd1fd134382c284d!2sLa%20Toscane!5e0!3m2!1sfr!2sfr!4v1710729600000!5m2!1sfr!2sfr"
 };
 
 /**
